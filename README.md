@@ -1,99 +1,117 @@
-# Horizon: Descoberta de Startups de IA para NVIDIA Inception
+<p align="center">
+  <strong><a href="https://www.inteli.edu.br/">Inteli — Instituto de Tecnologia e Liderança</a></strong>
+  · Challenge partner:
+  <strong><a href="https://www.nvidia.com/en-us/startups/">NVIDIA Inception</a></strong>
+</p>
 
-[![Licença: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![CrewAI](https://img.shields.io/badge/CrewAI-v0.186.1-green)](https://crewai.com/)
+# Horizon
 
-## Descrição
+**A multi-agent system that discovers, qualifies, and scores AI startups in Latin America for the NVIDIA Inception program.**
 
-O **Horizon** é uma solução desenvolvida para o desafio do NVIDIA Inception, parte do Inteli Academy Challenge. Ele utiliza agentes de inteligência artificial (baseados em CrewAI) para automatizar a descoberta, análise e qualificação de startups de IA na América Latina. O foco é identificar startups apoiadas por top VCs (Venture Capitals), realizar análises de mercado, validar e pontuar as startups, analisar investimentos e enviar newsletters com insights estratégicos.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](https://www.python.org/downloads/)
+[![CrewAI](https://img.shields.io/badge/CrewAI-0.186-green)](https://crewai.com/)
 
-Essa ferramenta aborda o problema de fragmentação de dados no ecossistema de startups, ajudando a NVIDIA a mapear oportunidades promissoras e fortalecer o programa Inception. Inspirado no case da NVIDIA, o Horizon transforma dados dispersos em relatórios acionáveis, facilitando parcerias e networking.
+> **Origin:** built for the NVIDIA Inception challenge of the Inteli Academy Challenge. This is an academic project, not an official NVIDIA product.
 
-## Funcionalidades Principais
+## The problem
 
-- **Descoberta de Startups**: Busca startups de IA apoiadas por top VCs na América Latina usando ferramentas de busca web e scraping de sites.
-- **Análise de Mercado**: Gera relatórios sobre o ecossistema de IA por país, incluindo cenário competitivo, oportunidades de crescimento, tendências e gaps de mercado.
-- **Validação e Scoring**: Valida dados das startups e atribui scores baseados em inovação, potencial de mercado, alinhamento com tecnologias NVIDIA (ex.: GPUs/CUDA) e atratividade de investimento.
-- **Análise de Funding e VCs**: Identifica investidores, rodadas de investimento, setores e qualidade dos VCs.
-- **Envio de Newsletter**: Gera e envia relatórios consolidados via email (usando Resend API), com outputs em JSON (ex.: discovered_startups.json, market_analysis.json).
-- **Armazenamento de Dados**: Usa banco de dados JSON persistente para evitar duplicatas e padronizar informações.
+Information about Latin American AI startups is scattered across VC portfolios, accelerator lists, news, LinkedIn, and company websites. Mapping which companies are a good fit for NVIDIA Inception (real AI products, GPU/CUDA workloads, credible investors) is slow, manual work that has to be redone country by country.
 
-## Tecnologias Utilizadas
+## What Horizon does
 
-- **Framework Principal**: CrewAI para orquestração de agentes de IA.
-- **Linguagem**: Python 3.10+.
-- **Dependências** (de pyproject.toml):
-  - crewai[tools] (>=0.186.1)
-  - pandas (>=2.0.0)
-  - beautifulsoup4 (>=4.12.0)
-  - requests (>=2.31.0)
-  - openpyxl (>=3.1.0)
-- **Ferramentas Customizadas**: StartupDiscoveryTool, CompanyAnalysisTool, FundingResearchTool, LinkedInSearchTool, etc.
-- **Integrações**: Busca em X (Twitter), web scraping, LinkedIn search, email via Resend.
-- **Outputs**: Arquivos JSON e MD para relatórios (ex.: nvidia_inception_brazil_summary.md).
+Given a target country (and optionally a list of VC firms to focus on), Horizon runs a pipeline of six specialized LLM agents that turns scattered public data into a structured, scored report and emails it to the team.
 
-## Instalação
+```mermaid
+flowchart LR
+  IN["Country + target VCs"] --> D["1 · Discovery<br/>find AI startups"]
+  D --> Q["2 · Qualification<br/>tech & GPU/CUDA fit"]
+  Q --> F["3 · Funding intelligence<br/>rounds & investor quality"]
+  F --> L["4 · Leadership scout<br/>CTOs & technical team"]
+  L --> M["5 · Market intelligence<br/>country ecosystem"]
+  M --> V["6 · Validation & scoring"]
+  V --> DB[("JSON startup database<br/>deduplicated")]
+  V --> R["JSON + Markdown reports"]
+  R --> E["Newsletter via Resend"]
+```
 
-1. Clone o repositório:
+| Agent | Responsibility |
+| --- | --- |
+| Discovery | Finds early- and growth-stage AI startups through web search, VC portfolios, and accelerator lists |
+| Qualification | Assesses the AI technology, product maturity, and alignment with the NVIDIA stack (GPU, CUDA) |
+| Funding intelligence | Researches funding rounds, investors, and investor quality |
+| Leadership scout | Profiles technical leaders and the strength of the engineering team |
+| Market intelligence | Analyzes the country's AI ecosystem: competition, trends, and gaps |
+| Validation & scoring | Cross-checks the collected data and scores each startup on innovation, market potential, NVIDIA alignment, and investment attractiveness |
 
-   ```
-   git clone https://github.com/seu-usuario/horizon.git
-   cd horizon
-   ```
+## Highlights
 
-2. Instale as dependências usando Poetry (recomendado) ou pip:
+- **Sequential multi-agent orchestration** with CrewAI. Agent roles and tasks are declared in YAML ([`agents.yaml`](src/horizon/config/agents.yaml), [`tasks.yaml`](src/horizon/config/tasks.yaml)), so prompts can be tuned without code changes.
+- **Custom tools** ([`startup_discovery_tools.py`](src/horizon/tools/startup_discovery_tools.py)): `StartupDiscoveryTool`, `CompanyAnalysisTool` (website scraping with keyword-based AI and business-model signals), `FundingResearchTool`, and `LinkedInSearchTool`.
+- **Multi-country runs**: one country, or several in a single run with consolidated output.
+- **Persistent, deduplicated startup database** in JSON ([`database.py`](src/horizon/utils/database.py)), so repeated runs build on earlier ones.
+- **Automated delivery**: results go out as an HTML newsletter through the Resend API.
 
-   ```
-   poetry install
-   ```
+## Sample output
 
-   Ou:
+Real runs for Brazil, Mexico, and Argentina are kept in [`outputs/`](outputs/), for example:
 
-   ```
-   pip install -r requirements.txt  # Crie um requirements.txt se necessário: poetry export -f requirements.txt --output requirements.txt
-   ```
+- [Brazil summary report](outputs/nvidia_inception_brazil_20250918_230233_summary.md)
+- [Mexico summary report](outputs/nvidia_inception_mexico_20250916_133804_summary.md)
+- [Consolidated multi-country report](outputs/nvidia_inception_consolidated_20250916_134634_consolidated.md)
 
-3. Configure variáveis de ambiente (crie um `.env` na raiz):
-   ```
-   RESEND_API_KEY=sua-chave-resend
-   OPENAI_API_KEY=sua-chave-openai
-   ```
+LLM agents produced these reports from public web data. Check them against primary sources before using them for decisions.
 
-## Uso
+## Getting started
 
-1. Execute o script principal para descobrir startups. Para mudar o país, altere no arquivo `main.py`
+**Prerequisites:** Python 3.10–3.13, [uv](https://docs.astral.sh/uv/), an OpenAI API key, and optionally a [Resend](https://resend.com/) API key for email.
 
-   ```
-   crewai run
-   ```
+```bash
+git clone https://github.com/obielwb/horizon.git
+cd horizon
+uv sync
+```
 
-2. Outputs gerados:
+Create a `.env` file in the project root:
 
-   - `discovered_startups.json`: Lista de startups encontradas.
-   - `market_analysis.json`: Análise de mercado.
-   - `funding_analysis.json`: Detalhes de funding.
+```bash
+OPENAI_API_KEY=your-openai-key
+RESEND_API_KEY=your-resend-key   # optional; without it, Horizon skips email
+```
 
-3. Para testar o envio de email:
-   ```
-   poetry run python src/horizon/utils/email_tester.py
-   ```
+Pick target countries, focus VCs, and newsletter recipients in [`src/horizon/main.py`](src/horizon/main.py), then run:
 
-## Configuração Avançada
+```bash
+uv run crewai run
+```
 
-- **Agentes e Tarefas**: Configurados em `src/horizon/config/agents.yaml` e `tasks.yaml`.
-- **Banco de Dados**: Gerenciado por `src/horizon/utils/database.py` (JSON-based).
-- **Ferramentas**: Definidas em `src/horizon/tools/startup_discovery_tools.py`.
-- Personalize queries de busca ou prompts de agentes editando os YAMLs.
+Test email delivery on its own:
 
-## Licença
+```bash
+uv run python src/horizon/utils/email_tester.py
+```
 
-Este projeto está licenciado sob a [MIT License](LICENSE).
+## Project layout
 
-## Contato
+```text
+src/horizon/
+├── main.py              # entry point: countries, VCs, recipients
+├── crew.py              # agent/task wiring and the sequential crew
+├── config/              # agents.yaml, tasks.yaml, settings (countries, sectors, VCs)
+├── tools/               # custom CrewAI tools for discovery, scraping, funding, LinkedIn
+├── utils/               # JSON database and email tester
+└── resend_client.py     # newsletter delivery
+outputs/                 # sample reports from real runs
+```
 
-- Desenvolvedor: Gabriel Willian Bartmanovicz (obielwb@gmail.com)
-- LinkedIn: https://www.linkedin.com/in/gabriel-bartmanovicz/
-- Para dúvidas sobre o desafio NVIDIA: ana.silva@sou.inteli.edu.br ou jonathan.alves@sou.inteli.edu.br
+## Tech stack
 
-Desenvolvido como parte do Inteli Academy Challenge em parceria com NVIDIA.
+Python · CrewAI · OpenAI · BeautifulSoup · Requests · pandas · Resend · uv
+
+## Author
+
+**Gabriel Willian Bartmanovicz**: [LinkedIn](https://www.linkedin.com/in/gabriel-bartmanovicz/) · [GitHub](https://github.com/obielwb)
+
+## License
+
+[MIT](LICENSE)
