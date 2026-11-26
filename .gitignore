@@ -1,4 +1,16 @@
 .env
+.venv/
 __pycache__/
+*.py[cod]
 .DS_Store
-.venv
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+# local run artifacts
+runs/
+.cache/
+*.db
+horizon.toml

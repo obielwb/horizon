@@ -1,0 +1,72 @@
+# Horizon run configuration. Copy to horizon.toml (git-ignored) and edit.
+# Every key is optional; omitted keys fall back to the defaults shown here.
+# CLI flags (--country, --vc, --max-startups, --verbose) override these values.
+# Secrets and the model choice live in .env, not here (see .env.example).
+
+# Countries to research. The crew runs once per country.
+countries = ["Brazil"]
+
+# VC firms whose portfolios the discovery agent uses as extra seeds.
+vcs = ["Kaszek", "Monashees", "MAYA Capital", "ALLVP", "QED Investors"]
+
+# AI technologies the agents look for when discovering and qualifying startups.
+technologies = [
+    "Machine Learning",
+    "Deep Learning",
+    "Computer Vision",
+    "Natural Language Processing",
+    "Generative AI",
+    "LLMs",
+    "Speech Recognition",
+    "Robotics",
+    "MLOps",
+]
+
+# Funding stages the agents treat as in scope.
+funding_stages = ["Seed", "Series A", "Series B", "Series C", "Growth"]
+
+# Sectors used to diversify the search queries.
+sectors = ["FinTech", "HealthTech", "AgTech", "Retail", "Industry"]
+
+# Maximum number of startups to research and score per country (1-100).
+max_startups = 15
+
+# Report recipients for `horizon run --send`. Empty list = never email.
+recipients = []
+
+[search]
+# Search queries suggested to the discovery agent per country (1-30).
+queries_per_country = 8
+# Results requested from the search provider per query (1-20).
+results_per_query = 8
+
+[tools]
+# Characters of extracted page text the fetch tool returns per page (>= 1000).
+max_page_chars = 12000
+
+[crew]
+# Maximum reasoning steps (thought -> tool call -> observation) per agent task (1-30).
+max_iter = 8
+# Requests-per-minute cap for every agent; leave unset for no cap (>= 1 when set).
+# max_rpm = 30
+# Times a task is sent back to its agent when a guardrail rejects the output (0-5).
+guardrail_max_retries = 2
+# Print every agent's reasoning and tool calls (same as `horizon run --verbose`).
+verbose = false
+
+[scoring]
+# Tiers apply to the final 0-100 score (weighted rubric score x evidence-confidence factor):
+# score >= tier_1_min -> tier_1; >= tier_2_min -> tier_2; otherwise tier_3.
+tier_1_min = 70.0
+tier_2_min = 50.0
+# The relevance gate rejects verdicts whose confidence is below this value (0-1).
+min_relevance_confidence = 0.6
+
+# Weight of each rubric dimension in the 0-100 score. Must cover all six and sum to 1.0.
+[scoring.weights]
+technology_innovation = 0.25
+market_potential = 0.20
+team_strength = 0.15
+funding_attractiveness = 0.15
+nvidia_alignment = 0.15
+traction = 0.10
