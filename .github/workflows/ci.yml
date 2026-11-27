@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # No CrewAI telemetry or tracing from CI.
+  CREWAI_DISABLE_TELEMETRY: "true"
+  OTEL_SDK_DISABLED: "true"
+  CREWAI_TRACING_ENABLED: "false"
+
+jobs:
+  check:
+    name: check (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # crewai supports Python < 3.14
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format
+        run: uv run ruff format --check .
+
+      - name: Type check
+        run: uv run mypy
+
+      - name: Tests
+        run: uv run pytest -m "not live" --cov=horizon --cov-report=term-missing
+
+      - name: End-to-end smoke test (offline crew demo)
+        run: |
+          uv run horizon run --demo --out /tmp/demo
+          find /tmp/demo -name report.md | grep -q . || { echo "demo produced no report.md"; exit 1; }
+          find /tmp/demo -name result.json | grep -q . || { echo "demo produced no result.json"; exit 1; }
