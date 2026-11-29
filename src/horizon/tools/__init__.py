@@ -1,17 +1,7 @@
-from .startup_discovery_tools import (
-    StartupDiscoveryTool,
-    CompanyAnalysisTool,
-    FundingResearchTool,
-    LinkedInSearchTool,
-    scrape_tool,
-    website_search_tool
-)
+"""What the agents can do in the world: search the web and read pages.
 
-__all__ = [
-    "StartupDiscoveryTool",
-    "CompanyAnalysisTool",
-    "FundingResearchTool",
-    "LinkedInSearchTool",
-    "scrape_tool",
-    "website_search_tool"
-]
+``web_search`` and ``fetch_page`` are the CrewAI tools; they wrap the async
+providers (``tavily``, ``fetcher``, or the in-memory fakes) and record every
+text they return, so the guardrails can check quotes against it. This package
+deliberately imports nothing heavy, so the providers can be used without CrewAI.
+"""
