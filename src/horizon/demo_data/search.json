@@ -1,0 +1,141 @@
+{
+  "_comment": "Fictional search results. A query gets the results of the first route whose 'match' text it contains (case-insensitive), else 'default'.",
+  "routes": [
+    {
+      "match": "aurora vision",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/aurora-vision-series-a",
+          "title": "Aurora Vision AI (fictional) raises Series A",
+          "content": "Aurora Vision AI (fictional) raised US$ 12 million in a Series A round led by Pampa Ventures (fictional) in 2025. The Campinas startup will use the capital to expand its crop-monitoring platform to Argentina and Paraguay."
+        }
+      ]
+    },
+    {
+      "match": "lumen",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/lumensaude-series-a",
+          "title": "LumenSaude (fictional) raises Series A to scale medical imaging AI",
+          "content": "LumenSaude (fictional), the São Paulo startup behind lumensaude.example, raised US$ 8 million in a Series A round led by Pampa Ventures (fictional) in 2025. The company's deep learning models already triage exams in 45 hospitals."
+        }
+      ]
+    },
+    {
+      "match": "cerrado",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/cerrado-seed",
+          "title": "Cerrado Robotics (fictional) closes seed round",
+          "content": "Cerrado Robotics (fictional) raised US$ 2 million in a seed round led by Pampa Ventures (fictional) in 2024. The robots are tested in simulation before reaching customer warehouses."
+        }
+      ]
+    },
+    {
+      "match": "tupi",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/tupi-labs-grant",
+          "title": "Tupi Language Labs (fictional) wins research grant",
+          "content": "Tupi Language Labs (fictional) received a research grant to fine-tune open language models on legal texts. The startup already serves 20 law firms."
+        }
+      ]
+    },
+    {
+      "match": "boto",
+      "results": []
+    },
+    {
+      "match": "inteligência artificial",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/ia-brasil-dez-startups",
+          "title": "Dez startups de inteligência artificial para acompanhar",
+          "content": "Startup Radar Brasil (fictional) selecionou dez startups de inteligência artificial para acompanhar em 2026. A Lumen Saúde AI (fictional), de São Paulo, usa deep learning para analisar exames de imagem médica em hospitais (lumensaude.example). A Tupi Language Labs (fictional), sediada em Recife, Brasil, treina modelos de linguagem em português (tupilabs.example). Várias delas receberam aportes da Pampa Ventures (fictional)."
+        }
+      ]
+    },
+    {
+      "match": "portfolio",
+      "results": [
+        {
+          "url": "https://pampa-ventures.example/portfolio",
+          "title": "Portfolio | Pampa Ventures (fictional)",
+          "content": "Pampa Ventures (fictional) is an early-stage venture capital firm based in São Paulo. Our AI portfolio includes Aurora Vision AI (fictional) (aurora-vision.example), which applies computer vision to agriculture, and Cerrado Robotics (fictional) (cerrado-robotics.example), which builds autonomous warehouse robots trained in simulation."
+        },
+        {
+          "url": "https://startupradar.example/2026/aurora-vision-series-a",
+          "title": "Aurora Vision AI (fictional) raises Series A",
+          "content": "Aurora Vision AI (fictional) raised US$ 12 million in a Series A round led by Pampa Ventures (fictional) in 2025. The Campinas startup will use the capital to expand its crop-monitoring platform to Argentina and Paraguay."
+        }
+      ]
+    },
+    {
+      "match": "fintech",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/fintech-recife",
+          "title": "Recife fintech raises seed money",
+          "content": "Caju Pagamentos (fictional) (cajupay.example), a Recife fintech, raised US$ 3 million to expand payment links for small shops in Brazil."
+        },
+        {
+          "url": "https://cajupay.example",
+          "title": "Caju Pagamentos (fictional)",
+          "content": "Caju Pagamentos (fictional) offers instant payment links, card machines and same-day settlement for small shops in Recife, Brazil."
+        }
+      ]
+    },
+    {
+      "match": "investimento",
+      "results": [
+        {
+          "url": "https://startupradar.example/2026/lumensaude-series-a",
+          "title": "LumenSaude (fictional) raises Series A to scale medical imaging AI",
+          "content": "LumenSaude (fictional), the São Paulo startup behind lumensaude.example, raised US$ 8 million in a Series A round led by Pampa Ventures (fictional) in 2025. The company's deep learning models already triage exams in 45 hospitals."
+        }
+      ]
+    },
+    {
+      "match": "healthtech",
+      "results": [
+        {
+          "url": "https://lumensaude.example",
+          "title": "Lumen Saúde AI (fictional)",
+          "content": "Lumen Saúde AI (fictional) uses deep learning to read chest X-rays and CT scans, flagging urgent cases for radiologists."
+        }
+      ]
+    },
+    {
+      "match": "ecosystem",
+      "results": [
+        {
+          "url": "https://ai-panorama.example/brasil-2026",
+          "title": "Panorama IA Brasil 2026 (fictional)",
+          "content": "Brazilian AI startups raised US$ 410 million in venture funding in 2025, according to the Panorama IA Brasil report (fictional). Healthcare and agribusiness were the most active AI sectors, together accounting for 38% of the deals. Most rounds were seed or Series A, and international investors joined one in four of them."
+        },
+        {
+          "url": "https://gov-ai-plan.example/plano-ia",
+          "title": "National AI Plan (fictional)",
+          "content": "The National AI Plan (fictional) funds shared GPU computing capacity at public universities and research centers. It also offers grants to startups that train language models in Portuguese."
+        }
+      ]
+    }
+  ],
+  "default": [
+    {
+      "url": "https://aurora-vision.example",
+      "title": "Aurora Vision AI (fictional): crop intelligence",
+      "content": "Aurora Vision AI (fictional) builds computer vision software that monitors crops from drone and satellite imagery. Our deep learning models detect pests and irrigation failures across 2 million hectares in Brazil."
+    },
+    {
+      "url": "https://startupradar.example/2026/retail-ai-roundup",
+      "title": "Retail AI roundup",
+      "content": "Boto Analytics (fictional), a small team in Manaus, Brazil, uses machine learning to forecast demand for regional supermarket chains (boto-analytics.example)."
+    },
+    {
+      "url": "https://tupilabs.example",
+      "title": "Tupi Language Labs (fictional)",
+      "content": "Tupi Language Labs (fictional) trains large language models specialized in Brazilian Portuguese for customer service and legal documents."
+    }
+  ]
+}

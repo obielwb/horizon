@@ -1,0 +1,64 @@
+{
+  "_comment": "Every organization here is fictional. The demo's stand-in LLM recognizes these names in retrieved text the way a real model would, then quotes the surrounding sentences.",
+  "organizations": [
+    {
+      "names": ["Aurora Vision AI (fictional)"],
+      "kind": "company",
+      "website": "https://aurora-vision.example",
+      "description": "Computer vision for crop monitoring from drone and satellite imagery.",
+      "fabricated_quote": "Aurora Vision AI (fictional) raised US$ 120 million in a Series A round led by Pampa Ventures (fictional) in 2025."
+    },
+    {
+      "names": ["Lumen Saúde AI (fictional)", "LumenSaude (fictional)"],
+      "kind": "company",
+      "website": "https://lumensaude.example",
+      "description": "Deep learning triage of medical imaging exams for hospitals."
+    },
+    {
+      "names": ["Cerrado Robotics (fictional)"],
+      "kind": "company",
+      "website": "https://cerrado-robotics.example",
+      "description": "Autonomous warehouse robots trained in simulation.",
+      "fabricated_funding": {
+        "stage": "Series B",
+        "amount_usd": 30000000,
+        "date": "2026",
+        "investors": ["Global Growth Fund (fictional)"],
+        "citation": {
+          "url": "https://cerrado-robotics.example",
+          "quote": "Cerrado Robotics (fictional) closed a US$ 30 million Series B led by a global growth fund."
+        }
+      }
+    },
+    {
+      "names": ["Tupi Language Labs (fictional)"],
+      "kind": "company",
+      "website": "https://tupilabs.example",
+      "description": "Large language models specialized in Brazilian Portuguese."
+    },
+    {
+      "names": ["Boto Analytics (fictional)"],
+      "kind": "company",
+      "website": "https://boto-analytics.example",
+      "description": "Machine learning demand forecasting for regional supermarkets."
+    },
+    {
+      "names": ["Caju Pagamentos (fictional)"],
+      "kind": "company",
+      "website": "https://cajupay.example",
+      "description": "Payment links and card machines for small shops."
+    },
+    {
+      "names": ["Pampa Ventures (fictional)"],
+      "kind": "investor",
+      "website": "https://pampa-ventures.example",
+      "description": "Early-stage venture capital firm."
+    },
+    {
+      "names": ["Startup Radar Brasil (fictional)"],
+      "kind": "media",
+      "website": "https://startupradar.example",
+      "description": "Startup news site."
+    }
+  ]
+}
