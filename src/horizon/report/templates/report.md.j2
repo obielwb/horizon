@@ -1,0 +1,117 @@
+{% macro sources(items) %}
+{% for c in items %}
+{{ c.number }}. {% if c.href %}[{{ c.href | md }}]({{ c.url | md_url }}){% else %}`{{ c.url | md }}` (link removed: unsupported URL){% endif %}{% if c.quote %}: "{{ c.quote | md }}"{% endif %} {{ "(quote verified)" if c.verified else "(quote not verified)" }}
+{% endfor %}
+{% endmacro %}
+{% macro refs(items) %}{% for c in items %}{% if c.href %}[[{{ c.number }}]]({{ c.url | md_url }}){% else %}[{{ c.number }}]{% endif %}{% endfor %}{% endmacro %}
+# Horizon report: AI startups in {{ r.country | md }}
+
+| Run | Value |
+| --- | --- |
+| Country | {{ r.country | md }} |
+| Date | {{ r.date }} |
+| Model | `{{ r.model | md }}` |
+| Cost | US${{ "%.4f" | format(r.cost_usd) }} |
+| Duration | {{ "%.1f" | format(r.duration_s) }} s |
+| Status | {{ r.status }} |
+| Run ID | `{{ r.run_id | md }}` |
+| Startups scored / rejected | {{ r.startups | length }} / {{ r.rejected | length }} |
+
+{% if r.warning %}
+> **Warning: {{ r.status | replace("_", " ") }}.** {{ r.warning | md }}
+
+{% endif %}
+## Executive summary
+
+{% if r.startups %}
+| Rank | Startup | Tier | Score | Confidence | Top signals |
+| ---: | --- | --- | ---: | ---: | --- |
+{% for s in r.startups %}
+| {{ s.rank }} | [{{ s.name | md }}](#{{ s.anchor }}) | {{ s.tier }} | {{ "%.1f" | format(s.weighted_score) }} | {{ "%.0f" | format(s.confidence * 100) }}% | {{ s.top_signals | map("md") | join("; ") or "n/a" }} |
+{% endfor %}
+{% else %}
+No startup passed every check in this run.
+{% endif %}
+
+{% if r.market %}
+## Market context
+
+{% if r.market.summary %}
+{{ r.market.summary | md }}
+
+{% endif %}
+{% if r.market.findings %}
+{% for f in r.market.findings %}
+- {{ f.claim | md }} {{ refs(f.refs) }}
+{% endfor %}
+
+### Market sources
+
+{{ sources(r.market.citations) }}
+{% endif %}
+{% endif %}
+{% for s in r.startups %}
+<a id="{{ s.anchor }}"></a>
+
+## {{ s.rank }}. {{ s.name | md }}
+
+**{{ s.tier }}** · score **{{ "%.1f" | format(s.weighted_score) }}**/100 · confidence {{ "%.0f" | format(s.confidence * 100) }}%{% if s.country %} · {{ s.country | md }}{% endif %}{% if s.website_href %} · [{{ s.website | md }}]({{ s.website | md_url }}){% endif %}
+
+
+{% if s.description %}
+{{ s.description | md }}
+
+{% endif %}
+{% if s.summary %}
+**Assessment.** {{ s.summary | md }}
+
+{% endif %}
+{% if s.facts %}
+### Profile
+
+{% for f in s.facts %}
+- **{{ f.label }}:** {{ f.value | md }}{% if f.refs %} {{ refs(f.refs) }}{% endif %}
+
+{% endfor %}
+
+{% endif %}
+### Scores
+
+| Dimension | Score | Rationale |
+| --- | :---: | --- |
+{% for d in s.dimensions %}
+| {{ d.label }} | {{ d.score }}/5 | {{ d.rationale | md }}{% if d.refs %} {{ refs(d.refs) }}{% endif %} |
+{% endfor %}
+
+{% if s.red_flags %}
+### Red flags
+
+{% for flag in s.red_flags %}
+- {{ flag | md }}
+{% endfor %}
+
+{% endif %}
+{% if s.citations %}
+### Sources
+
+{{ sources(s.citations) }}
+{% endif %}
+{% endfor %}
+## Rejected candidates
+
+{% if r.rejected %}
+| Candidate | Reason |
+| --- | --- |
+{% for x in r.rejected %}
+| {% if x.website_href %}[{{ x.name | md }}]({{ x.website | md_url }}){% else %}{{ x.name | md }}{% endif %} | {{ x.reason | md }} |
+{% endfor %}
+{% else %}
+No candidates were rejected.
+{% endif %}
+
+## Method and limitations
+
+- Six specialist agents (CrewAI, model `{{ r.model | md }}`) researched these companies from public web data: search results and company web pages. Code, not the agents, verified every quote and computed the scores.
+- Every claim is meant to carry a citation. A quote is marked verified only when code found it verbatim in the source text the agents retrieved; claims whose quotes failed that check were dropped.
+- The agents rate each dimension from 1 to 5; code combines those ratings into a weighted 0 to 100 score. Scores rank leads; they are not due diligence.
+- Public data is incomplete and can be outdated. Verify the facts against primary sources before making decisions.

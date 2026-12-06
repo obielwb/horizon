@@ -1,0 +1,186 @@
+{% set green = "#76b900" %}
+{% set ink = "#1a1a1a" %}
+{% set muted = "#5f6368" %}
+{% set line = "#e3e3e3" %}
+{% set font = "font-family:Helvetica,Arial,sans-serif;" %}
+{% set cell = "padding:6px 8px;border-bottom:1px solid " ~ line ~ ";font-size:13px;vertical-align:top;" %}
+{% set head = "padding:6px 8px;border-bottom:2px solid " ~ green ~ ";font-size:12px;text-align:left;color:" ~ muted ~ ";text-transform:uppercase;letter-spacing:0.04em;" %}
+{% set link = "color:#3d6b00;text-decoration:underline;" %}
+{% macro sources(items, anchor) %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for c in items %}
+    <tr>
+      <td width="28" style="padding:3px 4px;font-size:12px;color:{{ muted }};vertical-align:top;"><a id="{{ anchor }}-c{{ c.number }}" name="{{ anchor }}-c{{ c.number }}"></a>[{{ c.number }}]</td>
+      <td style="padding:3px 4px;font-size:12px;line-height:1.45;vertical-align:top;word-break:break-all;">
+        {% if c.href %}<a href="{{ c.href }}" style="{{ link }}">{{ c.url }}</a>{% else %}<span style="color:{{ muted }};">{{ c.url }} (link removed: unsupported URL)</span>{% endif %}
+        {% if c.quote %}<br><span style="word-break:normal;color:{{ ink }};">&ldquo;{{ c.quote }}&rdquo;</span>{% endif %}
+        <span style="color:{{ green if c.verified else '#b3261e' }};word-break:normal;">{{ "quote verified" if c.verified else "quote not verified" }}</span>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endmacro %}
+{% macro refs(items, anchor) %}{% for c in items %}{% if c.href %}<a href="#{{ anchor }}-c{{ c.number }}" style="color:#3d6b00;text-decoration:underline;font-size:11px;">[{{ c.number }}]</a>{% else %}<span style="font-size:11px;">[{{ c.number }}]</span>{% endif %}{% endfor %}{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon report: {{ r.country }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f4f4;{{ font }}color:{{ ink }};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f4;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="680" cellpadding="0" cellspacing="0" border="0" style="max-width:680px;width:100%;background:#ffffff;border-top:6px solid {{ green }};">
+<tr><td style="padding:24px 28px 8px 28px;">
+  <p style="margin:0;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:{{ green }};font-weight:bold;">Horizon · NVIDIA Inception scouting</p>
+  <h1 style="margin:6px 0 0 0;font-size:24px;line-height:1.25;">AI startups in {{ r.country }}</h1>
+</td></tr>
+
+<tr><td style="padding:8px 28px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:13px;color:{{ muted }};">
+    <tr>
+      <td style="padding:2px 0;">Date: <strong style="color:{{ ink }};">{{ r.date }}</strong></td>
+      <td style="padding:2px 0;">Model: <strong style="color:{{ ink }};">{{ r.model }}</strong></td>
+      <td style="padding:2px 0;">Status: <strong style="color:{{ ink }};">{{ r.status }}</strong></td>
+    </tr>
+    <tr>
+      <td style="padding:2px 0;">Cost: <strong style="color:{{ ink }};">US${{ "%.4f" | format(r.cost_usd) }}</strong></td>
+      <td style="padding:2px 0;">Duration: <strong style="color:{{ ink }};">{{ "%.1f" | format(r.duration_s) }} s</strong></td>
+      <td style="padding:2px 0;">Scored / rejected: <strong style="color:{{ ink }};">{{ r.startups | length }} / {{ r.rejected | length }}</strong></td>
+    </tr>
+  </table>
+  <p style="margin:6px 0 0 0;font-size:11px;color:{{ muted }};">Run ID {{ r.run_id }}</p>
+</td></tr>
+
+{% if r.warning %}
+<tr><td style="padding:8px 28px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="background:#fff4e5;border-left:4px solid #e37400;padding:10px 12px;font-size:13px;color:#7a3e00;">
+      <strong>Warning: {{ r.status | replace("_", " ") }}.</strong> {{ r.warning }}
+    </td></tr>
+  </table>
+</td></tr>
+{% endif %}
+
+<tr><td style="padding:16px 28px 4px 28px;">
+  <h2 style="margin:0 0 8px 0;font-size:18px;">Executive summary</h2>
+  {% if r.startups %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <th style="{{ head }}">#</th><th style="{{ head }}">Startup</th><th style="{{ head }}">Tier</th>
+      <th style="{{ head }}text-align:right;">Score</th><th style="{{ head }}text-align:right;">Conf.</th><th style="{{ head }}">Top signals</th>
+    </tr>
+    {% for s in r.startups %}
+    <tr>
+      <td style="{{ cell }}">{{ s.rank }}</td>
+      <td style="{{ cell }}"><a href="#{{ s.anchor }}" style="{{ link }}font-weight:bold;">{{ s.name }}</a></td>
+      <td style="{{ cell }}white-space:nowrap;">{{ s.tier }}</td>
+      <td style="{{ cell }}text-align:right;font-weight:bold;">{{ "%.1f" | format(s.weighted_score) }}</td>
+      <td style="{{ cell }}text-align:right;">{{ "%.0f" | format(s.confidence * 100) }}%</td>
+      <td style="{{ cell }}color:{{ muted }};">{{ s.top_signals | join("; ") or "n/a" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p style="margin:0;font-size:14px;">No startup passed every check in this run.</p>
+  {% endif %}
+</td></tr>
+
+{% if r.market %}
+<tr><td style="padding:20px 28px 4px 28px;border-top:1px solid {{ line }};">
+  <a id="{{ r.market.anchor }}" name="{{ r.market.anchor }}"></a>
+  <h2 style="margin:0 0 8px 0;font-size:18px;">Market context</h2>
+  {% if r.market.summary %}<p style="margin:0 0 8px 0;font-size:14px;line-height:1.5;">{{ r.market.summary | inline_md }}</p>{% endif %}
+  {% if r.market.findings %}
+  <ul style="margin:0;padding-left:20px;font-size:13px;line-height:1.5;">
+    {% for f in r.market.findings %}<li>{{ f.claim | inline_md }} {{ refs(f.refs, r.market.anchor) }}</li>{% endfor %}
+  </ul>
+  <h3 style="margin:14px 0 4px 0;font-size:14px;">Market sources</h3>
+  {{ sources(r.market.citations, r.market.anchor) }}
+  {% endif %}
+</td></tr>
+{% endif %}
+
+{% for s in r.startups %}
+<tr><td style="padding:20px 28px 4px 28px;border-top:1px solid {{ line }};">
+  <a id="{{ s.anchor }}" name="{{ s.anchor }}"></a>
+  <h2 style="margin:0;font-size:18px;">{{ s.rank }}. {{ s.name }}</h2>
+  <p style="margin:4px 0 10px 0;font-size:13px;color:{{ muted }};">
+    <span style="background:{{ green }};color:#ffffff;padding:1px 6px;font-weight:bold;">{{ s.tier }}</span>
+    &nbsp;score <strong style="color:{{ ink }};">{{ "%.1f" | format(s.weighted_score) }}</strong>/100
+    · confidence {{ "%.0f" | format(s.confidence * 100) }}%
+    {% if s.country %}· {{ s.country }}{% endif %}
+    {% if s.website_href %}· <a href="{{ s.website_href }}" style="{{ link }}">{{ s.website }}</a>{% endif %}
+  </p>
+  {% if s.description %}<p style="margin:0 0 8px 0;font-size:14px;line-height:1.5;">{{ s.description | inline_md }}</p>{% endif %}
+  {% if s.summary %}<p style="margin:0 0 8px 0;font-size:14px;line-height:1.5;"><strong>Assessment.</strong> {{ s.summary | inline_md }}</p>{% endif %}
+
+  {% if s.facts %}
+  <h3 style="margin:14px 0 4px 0;font-size:14px;">Profile</h3>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for f in s.facts %}
+    <tr>
+      <td width="150" style="{{ cell }}color:{{ muted }};white-space:nowrap;">{{ f.label }}</td>
+      <td style="{{ cell }}">{{ f.value | inline_md }} {{ refs(f.refs, s.anchor) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h3 style="margin:14px 0 4px 0;font-size:14px;">Scores</h3>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for d in s.dimensions %}
+    <tr>
+      <td width="150" style="{{ cell }}white-space:nowrap;">{{ d.label }}</td>
+      <td width="44" style="{{ cell }}font-weight:bold;color:{{ green if d.score >= 4 else ink }};white-space:nowrap;">{{ d.score }}/5</td>
+      <td style="{{ cell }}">{{ d.rationale | inline_md }} {{ refs(d.refs, s.anchor) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if s.red_flags %}
+  <h3 style="margin:14px 0 4px 0;font-size:14px;color:#b3261e;">Red flags</h3>
+  <ul style="margin:0;padding-left:20px;font-size:13px;line-height:1.5;">
+    {% for flag in s.red_flags %}<li>{{ flag | inline_md }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if s.citations %}
+  <h3 style="margin:14px 0 4px 0;font-size:14px;">Sources</h3>
+  {{ sources(s.citations, s.anchor) }}
+  {% endif %}
+</td></tr>
+{% endfor %}
+
+<tr><td style="padding:20px 28px 4px 28px;border-top:1px solid {{ line }};">
+  <h2 style="margin:0 0 8px 0;font-size:18px;">Rejected candidates</h2>
+  {% if r.rejected %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><th style="{{ head }}">Candidate</th><th style="{{ head }}">Reason</th></tr>
+    {% for x in r.rejected %}
+    <tr>
+      <td style="{{ cell }}white-space:nowrap;">{% if x.website_href %}<a href="{{ x.website_href }}" style="{{ link }}">{{ x.name }}</a>{% else %}{{ x.name }}{% endif %}</td>
+      <td style="{{ cell }}">{{ x.reason | inline_md }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p style="margin:0;font-size:14px;">No candidates were rejected.</p>
+  {% endif %}
+</td></tr>
+
+<tr><td style="padding:20px 28px 28px 28px;border-top:1px solid {{ line }};">
+  <h2 style="margin:0 0 8px 0;font-size:18px;">Method and limitations</h2>
+  <ul style="margin:0;padding-left:20px;font-size:13px;line-height:1.55;color:{{ muted }};">
+    <li>Six specialist agents (CrewAI, model {{ r.model }}) researched these companies from public web data: search results and company web pages. Code, not the agents, verified every quote and computed the scores.</li>
+    <li>Every claim is meant to carry a citation. A quote is marked verified only when code found it verbatim in the source text the agents retrieved; claims whose quotes failed that check were dropped.</li>
+    <li>The agents rate each dimension from 1 to 5; code combines those ratings into a weighted 0 to 100 score. Scores rank leads; they are not due diligence.</li>
+    <li>Public data is incomplete and can be outdated. Verify the facts against primary sources before making decisions.</li>
+  </ul>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
