@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1010" viewBox="0 0 1680 1010"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#64748b"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.08"/></filter></defs>
+<rect width="1680" height="1010" fill="#ffffff"/>
+<text x="40" y="52" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start">Horizon</text>
+<text x="150" y="52" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#64748b" text-anchor="start">architecture</text>
+<text x="40" y="78" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Six CrewAI agents run in sequence. After each task, a guardrail in code checks the answer against the pages the crew actually read; scores are computed in code.</text>
+<rect x="75" y="104" width="230" height="78" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M75,114 A10,10 0 0 1 85,104 L295,104 A10,10 0 0 1 305,114 L305,108 L75,108 Z" fill="#64748b"/>
+<text x="89" y="126" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">INPUT</text>
+<text x="89" y="145" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Run config</text>
+<text x="89" y="163" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">horizon.toml + CLI flags</text>
+<rect x="335" y="104" width="230" height="78" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M335,114 A10,10 0 0 1 345,104 L555,104 A10,10 0 0 1 565,114 L565,108 L335,108 Z" fill="#0369a1"/>
+<text x="349" y="126" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="start" letter-spacing="0.9">CODE</text>
+<text x="349" y="145" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Search hints</text>
+<text x="349" y="163" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">native-language queries</text>
+<path d="M305,143 L333,143" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="40" y="216" width="1600" height="376" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1616" y="246" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" letter-spacing="1"><tspan font-weight="700" fill="#0f172a">CREWAI CREW</tspan><tspan dx="8" fill="#64748b" letter-spacing="0.2">·</tspan><tspan dx="6" fill="#64748b" letter-spacing="0.2">six agents · Process.sequential</tspan></text>
+<g filter="url(#sh)">
+<rect x="75" y="262" width="230" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<path d="M75,458 L305,458 L305,510 A12,12 0 0 1 293,522 L87,522 A12,12 0 0 1 75,510 Z" fill="#fffbeb" stroke="#f2d28b"/>
+<rect x="75" y="262" width="230" height="260" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="101" cy="290" r="13" fill="#4f46e5"/>
+<text x="101" y="294.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="123" y="295" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#0f172a" text-anchor="start">Discovery</text>
+<text x="123" y="276" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9"></text>
+<text x="89" y="324" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Finds AI startups in VC</text>
+<text x="89" y="340" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">portfolios, news, directories</text>
+<line x1="89" y1="358" x2="291" y2="358" stroke="#e2e8f0"/>
+<text x="89" y="378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">TOOLS</text>
+<rect x="89" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="129.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">web_search</text>
+<rect x="175.0" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="215.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">fetch_page</text>
+<text x="89" y="426" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="89" y="444" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4f46e5" text-anchor="start">DiscoveryOutput</text>
+<path d="M89,474 L96,471 L103,474 L103,480 C103,485 99,488 96,490 C93,488 89,485 89,480 Z" fill="#b45309"/>
+<path d="M92.5,480 L95,482.5 L99.5,477.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111" y="482" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.9">GUARDRAIL · CODE</text>
+<text x="111" y="499" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">Quotes verified, duplicates</text>
+<text x="111" y="513" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">merged, ids assigned</text>
+<g filter="url(#sh)">
+<rect x="335" y="262" width="230" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<path d="M335,458 L565,458 L565,510 A12,12 0 0 1 553,522 L347,522 A12,12 0 0 1 335,510 Z" fill="#fffbeb" stroke="#f2d28b"/>
+<rect x="335" y="262" width="230" height="260" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="361" cy="290" r="13" fill="#4f46e5"/>
+<text x="361" y="294.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="383" y="295" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#0f172a" text-anchor="start">Qualification</text>
+<text x="383" y="276" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9"></text>
+<text x="349" y="324" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Decides from evidence: AI?</text>
+<text x="349" y="340" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Based in the country?</text>
+<line x1="349" y1="358" x2="551" y2="358" stroke="#e2e8f0"/>
+<text x="349" y="378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">TOOLS</text>
+<rect x="349" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="389.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">fetch_page</text>
+<rect x="435.0" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="475.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">web_search</text>
+<text x="349" y="426" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="349" y="444" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4f46e5" text-anchor="start">QualificationOutput</text>
+<path d="M349,474 L356,471 L363,474 L363,480 C363,485 359,488 356,490 C353,488 349,485 349,480 Z" fill="#b45309"/>
+<path d="M352.5,480 L355,482.5 L359.5,477.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="371" y="482" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.9">GUARDRAIL · CODE</text>
+<text x="371" y="499" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">Acceptance rule and the</text>
+<text x="371" y="513" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">startup cap, in code</text>
+<path d="M305,362 L333,362" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<g filter="url(#sh)">
+<rect x="595" y="262" width="230" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<path d="M595,458 L825,458 L825,510 A12,12 0 0 1 813,522 L607,522 A12,12 0 0 1 595,510 Z" fill="#fffbeb" stroke="#f2d28b"/>
+<rect x="595" y="262" width="230" height="260" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="621" cy="290" r="13" fill="#4f46e5"/>
+<text x="621" y="294.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="643" y="295" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#0f172a" text-anchor="start">Funding Intelligence</text>
+<text x="643" y="276" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9"></text>
+<text x="609" y="324" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Funding rounds, amounts</text>
+<text x="609" y="340" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">and investors</text>
+<line x1="609" y1="358" x2="811" y2="358" stroke="#e2e8f0"/>
+<text x="609" y="378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">TOOLS</text>
+<rect x="609" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="649.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">web_search</text>
+<rect x="695.0" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="735.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">fetch_page</text>
+<text x="609" y="426" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="609" y="444" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4f46e5" text-anchor="start">FundingOutput</text>
+<path d="M609,474 L616,471 L623,474 L623,480 C623,485 619,488 616,490 C613,488 609,485 609,480 Z" fill="#b45309"/>
+<path d="M612.5,480 L615,482.5 L619.5,477.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631" y="482" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.9">GUARDRAIL · CODE</text>
+<text x="631" y="499" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">Rounds need a verified quote;</text>
+<text x="631" y="513" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">numbers must match</text>
+<path d="M565,362 L593,362" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<g filter="url(#sh)">
+<rect x="855" y="262" width="230" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<path d="M855,458 L1085,458 L1085,510 A12,12 0 0 1 1073,522 L867,522 A12,12 0 0 1 855,510 Z" fill="#fffbeb" stroke="#f2d28b"/>
+<rect x="855" y="262" width="230" height="260" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="881" cy="290" r="13" fill="#4f46e5"/>
+<text x="881" y="294.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="903" y="295" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#0f172a" text-anchor="start">Leadership Scout</text>
+<text x="903" y="276" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9"></text>
+<text x="869" y="324" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Founders, CTOs and</text>
+<text x="869" y="340" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">company facts</text>
+<line x1="869" y1="358" x2="1071" y2="358" stroke="#e2e8f0"/>
+<text x="869" y="378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">TOOLS</text>
+<rect x="869" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="909.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">web_search</text>
+<rect x="955.0" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="995.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">fetch_page</text>
+<text x="869" y="426" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="869" y="444" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4f46e5" text-anchor="start">LeadershipOutput</text>
+<path d="M869,474 L876,471 L883,474 L883,480 C883,485 879,488 876,490 C873,488 869,485 869,480 Z" fill="#b45309"/>
+<path d="M872.5,480 L875,482.5 L879.5,477.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="891" y="482" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.9">GUARDRAIL · CODE</text>
+<text x="891" y="499" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">Unquoted leaders dropped,</text>
+<text x="891" y="513" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">unbacked facts cleared</text>
+<path d="M825,362 L853,362" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<g filter="url(#sh)">
+<rect x="1115" y="262" width="230" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<path d="M1115,458 L1345,458 L1345,510 A12,12 0 0 1 1333,522 L1127,522 A12,12 0 0 1 1115,510 Z" fill="#fffbeb" stroke="#f2d28b"/>
+<rect x="1115" y="262" width="230" height="260" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="1141" cy="290" r="13" fill="#4f46e5"/>
+<text x="1141" y="294.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1163" y="295" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#0f172a" text-anchor="start">Market Intelligence</text>
+<text x="1163" y="276" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9"></text>
+<text x="1129" y="324" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">The country&#x27;s AI ecosystem,</text>
+<text x="1129" y="340" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">as cited findings</text>
+<line x1="1129" y1="358" x2="1331" y2="358" stroke="#e2e8f0"/>
+<text x="1129" y="378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">TOOLS</text>
+<rect x="1129" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="1169.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">web_search</text>
+<rect x="1215.0" y="386" width="80.0" height="20" rx="10" fill="#eef2ff"/>
+<text x="1255.0" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4f46e5" text-anchor="middle">fetch_page</text>
+<text x="1129" y="426" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="1129" y="444" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4f46e5" text-anchor="start">MarketOutput</text>
+<path d="M1129,474 L1136,471 L1143,474 L1143,480 C1143,485 1139,488 1136,490 C1133,488 1129,485 1129,480 Z" fill="#b45309"/>
+<path d="M1132.5,480 L1135,482.5 L1139.5,477.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1151" y="482" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.9">GUARDRAIL · CODE</text>
+<text x="1151" y="499" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">Findings need a</text>
+<text x="1151" y="513" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">verified quote</text>
+<path d="M1085,362 L1113,362" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<g filter="url(#sh)">
+<rect x="1375" y="262" width="230" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+</g>
+<path d="M1375,458 L1605,458 L1605,510 A12,12 0 0 1 1593,522 L1387,522 A12,12 0 0 1 1375,510 Z" fill="#fffbeb" stroke="#f2d28b"/>
+<rect x="1375" y="262" width="230" height="260" rx="12" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="1401" cy="290" r="13" fill="#4f46e5"/>
+<text x="1401" y="294.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1423" y="295" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#0f172a" text-anchor="start">Validation</text>
+<text x="1423" y="276" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9"></text>
+<text x="1389" y="324" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Rates six rubric dimensions</text>
+<text x="1389" y="340" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">from 1 to 5</text>
+<line x1="1389" y1="358" x2="1591" y2="358" stroke="#e2e8f0"/>
+<text x="1389" y="378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">TOOLS</text>
+<text x="1389" y="400" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start" font-style="italic">none: it judges the evidence</text>
+<text x="1389" y="426" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="1389" y="444" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4f46e5" text-anchor="start">ValidationOutput</text>
+<path d="M1389,474 L1396,471 L1403,474 L1403,480 C1403,485 1399,488 1396,490 C1393,488 1389,485 1389,480 Z" fill="#b45309"/>
+<path d="M1392.5,480 L1395,482.5 L1399.5,477.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1411" y="482" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.9">GUARDRAIL · CODE</text>
+<text x="1411" y="499" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">All six dimensions rated;</text>
+<text x="1411" y="513" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#78350f" text-anchor="start">unbacked ratings capped</text>
+<path d="M1345,362 L1373,362" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M450.0,182 L450.0,200 L190.0,200 L190.0,260" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M82,543 a6,6 0 1 1 -5.5,3.5" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M74.5,542 l2.5,5 l3.5,-4 z" fill="#b45309"/>
+<text x="96" y="552" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">A failed guardrail sends its reason back to the agent, which retries the task (up to guardrail_max_retries). A passed guardrail hands a cleaned, typed copy to the next agent.</text>
+<rect x="40" y="636" width="1000" height="300" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="666" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" letter-spacing="1"><tspan font-weight="700" fill="#0f172a">TOOLS</tspan><tspan dx="8" fill="#64748b" letter-spacing="0.2">·</tspan><tspan dx="6" fill="#64748b" letter-spacing="0.2">the evidence trail</tspan></text>
+<rect x="64" y="692" width="164" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M64,702 A10,10 0 0 1 74,692 L218,692 A10,10 0 0 1 228,702 L228,696 L64,696 Z" fill="#64748b"/>
+<text x="78" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">EXTERNAL API</text>
+<text x="78" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Tavily</text>
+<text x="78" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Web search,</text>
+<text x="78" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">retried, cached on disk</text>
+<rect x="256" y="692" width="164" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M256,702 A10,10 0 0 1 266,692 L410,692 A10,10 0 0 1 420,702 L420,696 L256,696 Z" fill="#4f46e5"/>
+<text x="270" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9">CREWAI TOOL</text>
+<text x="270" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">web_search</text>
+<text x="270" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Records every result;</text>
+<text x="270" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">fenced as &lt;source&gt;</text>
+<rect x="448" y="692" width="164" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M448,702 A10,10 0 0 1 458,692 L602,692 A10,10 0 0 1 612,702 L612,696 L448,696 Z" fill="#047857"/>
+<text x="462" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#047857" text-anchor="start" letter-spacing="0.9">RUN CONTEXT</text>
+<text x="462" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Source store</text>
+<text x="462" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Every text the crew read;</text>
+<text x="462" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">it only ever grows</text>
+<rect x="640" y="692" width="164" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M640,702 A10,10 0 0 1 650,692 L794,692 A10,10 0 0 1 804,702 L804,696 L640,696 Z" fill="#4f46e5"/>
+<text x="654" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#4f46e5" text-anchor="start" letter-spacing="0.9">CREWAI TOOL</text>
+<text x="654" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">fetch_page</text>
+<text x="654" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">robots.txt, social denylist,</text>
+<text x="654" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">main-text extraction</text>
+<rect x="832" y="692" width="164" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M832,702 A10,10 0 0 1 842,692 L986,692 A10,10 0 0 1 996,702 L996,696 L832,696 Z" fill="#64748b"/>
+<text x="846" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">PUBLIC WEB</text>
+<text x="846" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Websites</text>
+<text x="846" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Company sites, press,</text>
+<text x="846" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">VC portfolios</text>
+<path d="M256,738 L230,738" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M420,738 L446,738" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M640,738 L614,738" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M804,738 L830,738" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="64" y="814" width="356" height="80" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M64,824 A10,10 0 0 1 74,814 L410,814 A10,10 0 0 1 420,824 L420,818 L64,818 Z" fill="#64748b"/>
+<text x="78" y="836" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.9">MODEL</text>
+<text x="78" y="855" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">LLM</text>
+<text x="78" y="873" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">One model for all six agents (OpenAI gpt-4.1-mini by default)</text>
+<rect x="448" y="814" width="356" height="80" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M448,824 A10,10 0 0 1 458,814 L794,814 A10,10 0 0 1 804,824 L804,818 L448,818 Z" fill="#0369a1"/>
+<text x="462" y="836" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="start" letter-spacing="0.9">CODE · BEFORE_LLM_CALL HOOK</text>
+<text x="462" y="855" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Budget guard</text>
+<text x="462" y="873" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Blocks the next call once the run&#x27;s spend reaches max_usd</text>
+<path d="M448,854 L422,854" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="832" y="814" width="164" height="80" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M832,824 A10,10 0 0 1 842,814 L986,814 A10,10 0 0 1 996,824 L996,818 L832,818 Z" fill="#047857"/>
+<text x="846" y="836" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#047857" text-anchor="start" letter-spacing="0.9">PER TASK</text>
+<text x="846" y="855" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Metrics</text>
+<text x="846" y="873" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">calls, tokens, US$, seconds</text>
+<path d="M832,854 L806,854" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<path d="M338,592 L338,690" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<rect x="300.5" y="602" width="75.0" height="18" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<text x="338" y="615" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">tool calls</text>
+<path d="M722,592 L722,690" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<rect x="684.5" y="602" width="75.0" height="18" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<text x="722" y="615" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">tool calls</text>
+<path d="M530,692 L530,594" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<rect x="437.6" y="602" width="184.79999999999998" height="18" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<text x="530" y="615" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">guardrails check quotes here</text>
+<rect x="1070" y="636" width="570" height="300" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1616" y="666" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" letter-spacing="1"><tspan font-weight="700" fill="#0f172a">AFTER THE CREW</tspan><tspan dx="8" fill="#64748b" letter-spacing="0.2">·</tspan><tspan dx="6" fill="#64748b" letter-spacing="0.2">plain Python</tspan></text>
+<rect x="1094" y="692" width="150" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M1094,702 A10,10 0 0 1 1104,692 L1234,692 A10,10 0 0 1 1244,702 L1244,696 L1094,696 Z" fill="#0369a1"/>
+<text x="1108" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="start" letter-spacing="0.9">CODE</text>
+<text x="1108" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Score &amp; tier</text>
+<text x="1108" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">weights × evidence</text>
+<text x="1108" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">confidence → tier</text>
+<path d="M1282,701 L1282,775 A75.0,9 0 0 0 1432,775 L1432,701" fill="#fff" stroke="#cbd5e1" filter="url(#sh)"/>
+<ellipse cx="1357.0" cy="701" rx="75.0" ry="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+<text x="1296" y="721" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#047857" text-anchor="start" letter-spacing="0.9">STORAGE</text>
+<text x="1296" y="740" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">SQLite</text>
+<text x="1296" y="758" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">runs, startups</text>
+<text x="1296" y="773" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">and citations</text>
+<rect x="1470" y="692" width="146" height="92" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M1470,702 A10,10 0 0 1 1480,692 L1606,692 A10,10 0 0 1 1616,702 L1616,696 L1470,696 Z" fill="#047857"/>
+<text x="1484" y="714" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#047857" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="1484" y="733" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Reports</text>
+<text x="1484" y="751" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">MD · HTML · CSV</text>
+<text x="1484" y="766" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">email (dry-run)</text>
+<path d="M1244,738 L1280,738" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<path d="M1432,738 L1468,738" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="1094" y="814" width="244" height="80" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M1094,824 A10,10 0 0 1 1104,814 L1328,814 A10,10 0 0 1 1338,824 L1338,818 L1094,818 Z" fill="#0369a1"/>
+<text x="1108" y="836" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="start" letter-spacing="0.9">CODE</text>
+<text x="1108" y="855" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Evals</text>
+<text x="1108" y="873" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">recall, gate P/R/F1, citation audit</text>
+<rect x="1352" y="814" width="250" height="80" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#sh)"/>
+<path d="M1352,824 A10,10 0 0 1 1362,814 L1592,814 A10,10 0 0 1 1602,824 L1602,818 L1352,818 Z" fill="#047857"/>
+<text x="1366" y="836" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#047857" text-anchor="start" letter-spacing="0.9">OUTPUT</text>
+<text x="1366" y="855" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="650" fill="#0f172a" text-anchor="start">Run manifest</text>
+<text x="1366" y="873" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">model, prompt hashes, cost per task</text>
+<path d="M1490.0,522 L1490.0,616 L1169,616 L1169,690" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="1240.15" y="604" width="178.7" height="18" rx="9" fill="#fff" stroke="#cbd5e1"/>
+<text x="1329.5" y="617" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">accepted startups + ratings</text>
+<rect x="40" y="955" width="14" height="14" rx="3" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="62" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">CrewAI agent / tool</text>
+<rect x="221.39999999999998" y="955" width="14" height="14" rx="3" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+<text x="243.39999999999998" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Guardrail (code)</text>
+<rect x="383.0" y="955" width="14" height="14" rx="3" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="405.0" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Deterministic code</text>
+<rect x="557.8" y="955" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+<text x="579.8" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Data and outputs</text>
+<rect x="719.4" y="955" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="741.4" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">External service</text>
+<path d="M881.0,962 L915.0,962" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="923.0" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">flow</text>
+<path d="M977.0,962 L1011.0,962" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="1019.0" y="966" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">tool call / check</text>
+</svg>
